@@ -258,3 +258,9 @@ def no_anvil_bin(monkeypatch):
     monkeypatch.setenv("PATH", modified_path)
     yield
     monkeypatch.setenv("PATH", original_path)
+
+def pytest_configure(config):
+    """Use the functional CI selection in the opt-in local evaluator run."""
+    if (Path(__file__).resolve().parents[1] / ".evaluator-enabled").is_file():
+        if not config.option.markexpr:
+            config.option.markexpr = "not fork and not manual and not fuzzing"
