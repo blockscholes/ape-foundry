@@ -1,0 +1,2 @@
+# Install the existing setuptools test extra.
+.[test]
