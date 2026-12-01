@@ -449,9 +449,11 @@ class FoundryProvider(SubprocessProvider, Web3Provider, TestProviderAPI):
             raise FoundryProviderError(f"Failed to connect to Anvil node at '{self._clean_uri}'.")
 
     def disconnect(self):
-        self._web3 = None
-        self._host = None
-        super().disconnect()
+        try:
+            super().disconnect()
+        finally:
+            self._web3 = None
+            self._host = None
 
     def build_command(self) -> list[str]:
         cmd = [
