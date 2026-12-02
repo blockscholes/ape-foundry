@@ -188,3 +188,10 @@ foundry:
       mainnet:
         evm_version: shanghai
 ```
+
+### Test a fork entirely on local Anvil
+
+With the test dependencies and Anvil 1.5.1 installed, run python -m
+pytest tests/test_local_fork.py. One Anvil instance supplies a numbered
+block to a second Anvil fork. The test checks the forked balance and
+block hash and mines a fork block to verify the two chains are independent.
